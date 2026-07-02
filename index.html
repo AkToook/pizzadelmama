@@ -1693,21 +1693,30 @@ const menuData = {
   ]
 },
 "sandwich": {
-  note: "Servis avec pain maison · Boisson +1€ · Frites +1€",
+  note: "Servis avec pain maison · Frites +1€ · Boisson +1€",
   items: [
-    {name:"Sandwich Tandoori",desc:"Poulet tandoori, crudités, sauce blanche",price:"6.00"},
+    {name:"Sandwich Tandoori",desc:"Poulet tandoori, crudités, sauce blanche",price:"8.00"},
     {name:"Américain",desc:"Poulet pané, frites, crudités, sauce au choix",price:"7.00"},
     {name:"Big Américain",desc:"2 steaks hachés (50g), 2 cheddar, œuf, salade, tomate, oignon",price:"9.00"},
     {name:"Chicken Cheese Curry",desc:"Poulet curry, cheddar, salade, tomate, sauce curry",price:"8.00"},
   ]
 },
-"burger": {
-  note: "Boisson +1€ · Frites +1€",
+"durum": {
+  note: "Frites +1€ · Boisson +1€",
   items: [
-    {name:"Hamburger",desc:"Steak 90g, cheddar, salade, tomate, oignon",price:"7.00"},
-    {name:"Big Burger",desc:"2 steaks 90g (1 seul), cheddar",price:"10.00"},
-    {name:"Chicken Crispy",desc:"Crispy Chicken, chèvre, salade",price:"10.00"},
-    {name:"Beef Chef",desc:"2 crispy, cheddar, salade",price:"13.00"},
+    {name:"Durum Classique",desc:"Galette durum, viande au choix, crudités, sauce au choix",price:"7.00"},
+    {name:"Durum Double",desc:"Galette durum, 2 viandes au choix, crudités, sauce au choix",price:"9.00"},
+  ]
+},
+"burger": {
+  note: "Frites +1€ · Boisson +1€",
+  items: [
+    {name:"Hamburger",desc:"Steak 90g, cheddar, crudités",price:"7.00"},
+    {name:"Big Burger",desc:"2 steaks 90g, 1 œuf, 2 cheddar, crudités",price:"10.00"},
+    {name:"Chicken Crispy",desc:"Crispy, cheddar, chèvre, miel, crudités",price:"10.00"},
+    {name:"B&C",desc:"1 steak 90g, crispy, 2 cheddar, œuf, crudités",price:"10.00"},
+    {name:"Beef Chef",desc:"3 steaks, œuf, 3 cheddars, raclette",price:"13.00"},
+    {name:"Big Chicken",desc:"2 crispy, cheddar, œuf, crudités",price:"9.00"},
   ]
 },
 "tacos": {
@@ -1716,7 +1725,7 @@ const menuData = {
     {name:"Tacos 1 Viande",desc:"Galette, fromage fondu, frites, sauce au choix + 1 viande",price:"8.00"},
     {name:"Tacos 2 Viandes",desc:"Galette, fromage fondu, frites, sauce au choix + 2 viandes",price:"10.00"},
     {name:"Tacos 3 Viandes",desc:"Galette, fromage fondu, frites, sauce au choix + 3 viandes",price:"13.00"},
-    {name:"Tacos Bowl",desc:"3 viandes au choix + viande au choix, sauce",price:"9.00"},
+    {name:"Tacos Bowl",desc:"2 viandes au choix, sauce au choix",price:"10.00"},
   ]
 },
 "menu-enfant": {
@@ -1729,28 +1738,31 @@ const menuData = {
     {name:"Riz Krousty",desc:"Riz blanc, sauce blanche, tenders, oignon frit, cheddar, sauce au choix",price:"10.00"},
     {name:"Riz Chicken Tandoori",desc:"Riz blanc, poulet tandoori, crudités, sauce blanche",price:"12.00"},
     {name:"Riz Chicken Curry",desc:"Riz blanc, poulet curry, légumes, sauce curry maison",price:"12.00"},
-    {name:"Filet de Poulet Pané Fait Maison",desc:"Poulet pané artisanal, accompagnement au choix",price:"9.00"},
+  ]
+},
+"salade": {
+  items: [
+    {name:"Salade César",desc:"Salade fraîche, tomate, olive, omelette, viande au choix — le classique revisité",price:"9.00"},
   ]
 },
 "dessert": {
   items: [
     {name:"Tiramisu",desc:"Tiramisu maison crémeux",price:"3.50"},
     {name:"Tarte au Daim",desc:"Tarte croustillante au chocolat Daim",price:"3.50"},
-    {name:"Häagen-Dazs 100ml",desc:"Glace premium, parfum au choix",price:"4.00"},
-    {name:"Häagen-Dazs 500ml",desc:"Pot familial, parfum au choix",price:"8.00"},
+    {name:"Häagen-Dazs 100ml",desc:"Glace premium, parfum au choix",price:"4.50"},
+    {name:"Häagen-Dazs 500ml",desc:"Pot familial, parfum au choix",price:"9.00"},
   ]
 },
 "boisson": {
   items: [
-    {name:"Coca-Cola 33cl",desc:"Cannette classique",price:"1.50"},
-    {name:"Coca-Cola Zero 33cl",desc:"Cannette zéro sucre",price:"1.50"},
-    {name:"Fanta Orange 33cl",desc:"Cannette",price:"1.50"},
-    {name:"Coca Cherry 33cl",desc:"Cannette",price:"1.50"},
-    {name:"Orangina 33cl",desc:"Cannette",price:"1.50"},
-    {name:"Ice Tea Pêche 33cl",desc:"Cannette",price:"1.50"},
-    {name:"Oasis Tropical 33cl",desc:"Cannette",price:"1.50"},
-    {name:"Perrier 33cl",desc:"Eau gazeuse",price:"1.50"},
-    {name:"Evian 50cl",desc:"Eau minérale",price:"1.50"},
+    {name:"Coca-Cola 33cl",desc:"Cannette classique",price:"2.00"},
+    {name:"Coca-Cola Zero 33cl",desc:"Cannette zéro sucre",price:"2.00"},
+    {name:"Fanta Orange 33cl",desc:"Cannette",price:"2.00"},
+    {name:"Coca Cherry 33cl",desc:"Cannette",price:"2.00"},
+    {name:"Orangina 33cl",desc:"Cannette",price:"2.00"},
+    {name:"Ice Tea Pêche 33cl",desc:"Cannette",price:"2.00"},
+    {name:"Oasis Tropical 33cl",desc:"Cannette",price:"2.00"},
+    {name:"Eau",desc:"Plate ou gazeuse, au choix",price:"1.00"},
     {name:"Coca-Cola 1.5L",desc:"Bouteille",price:"3.50"},
     {name:"Fanta Orange 1.5L",desc:"Bouteille",price:"3.50"},
     {name:"Lipton 1.5L",desc:"Bouteille",price:"3.50"},
@@ -1987,24 +1999,18 @@ const upsellRules = {
     ]
   },
   burger: { title: '🍔 Complétez votre burger !', sections: [
-    {type:'addon', heading:'Passer en Menu pour seulement +2€ ?', items:[
-      {label:'🍟 Menu (Frites + Boisson)', price:2, desc:'Frites + Canette au choix'}
-    ]},
-    {type:'addon', heading:'Un petit supplément ?', items:[
-      {label:'🥫 Ajouter une Canette', price:1.50},
-      {label:'🍟 Portion de Frites', price:1.50}
+    {type:'addon', heading:'Un supplément ?', items:[
+      {label:'🍟 Frites', price:1},
+      {label:'🥤 Boisson', price:1}
     ]},
     {type:'redirect', heading:'Envie d\'une touche sucrée ?', items:[
       {label:'🍰 Voir les Desserts', cat:'dessert', style:'secondary'}
     ]}
   ]},
   tacos: { title: '🌮 Complétez votre tacos !', sections: [
-    {type:'addon', heading:'Passer en Menu pour seulement +2€ ?', items:[
-      {label:'🍟 Menu (Frites + Boisson)', price:2, desc:'Frites + Canette au choix'}
-    ]},
-    {type:'addon', heading:'Un petit supplément ?', items:[
-      {label:'🥫 Ajouter une Canette', price:1.50},
-      {label:'🍟 Portion de Frites', price:1.50}
+    {type:'addon', heading:'Un supplément ?', items:[
+      {label:'🍟 Frites', price:1},
+      {label:'🥤 Boisson', price:1}
     ]},
     {type:'redirect', heading:'Envie d\'une touche sucrée ?', items:[
       {label:'🍰 Voir les Desserts', cat:'dessert', style:'secondary'}
@@ -2016,12 +2022,18 @@ const upsellRules = {
     ]}
   ]},
   sandwich: { title: '🥖 Complétez votre sandwich !', sections: [
-    {type:'addon', heading:'Passer en Menu pour seulement +2€ ?', items:[
-      {label:'🍟 Menu (Frites + Boisson)', price:2, desc:'Frites + Canette au choix'}
+    {type:'addon', heading:'Un supplément ?', items:[
+      {label:'🍟 Frites', price:1},
+      {label:'🥤 Boisson', price:1}
     ]},
-    {type:'addon', heading:'Un petit supplément ?', items:[
-      {label:'🥫 Ajouter une Canette', price:1.50},
-      {label:'🍟 Portion de Frites', price:1.50}
+    {type:'redirect', heading:'Envie d\'une touche sucrée ?', items:[
+      {label:'🍰 Voir les Desserts', cat:'dessert', style:'secondary'}
+    ]}
+  ]},
+  durum: { title: '🌯 Complétez votre durum !', sections: [
+    {type:'addon', heading:'Un supplément ?', items:[
+      {label:'🍟 Frites', price:1},
+      {label:'🥤 Boisson', price:1}
     ]},
     {type:'redirect', heading:'Envie d\'une touche sucrée ?', items:[
       {label:'🍰 Voir les Desserts', cat:'dessert', style:'secondary'}
@@ -2207,7 +2219,7 @@ function openCustom(item, cat) {
   // ---- TACOS ----
   else if (cat === 'tacos') {
     const viandes = ['Steak Haché','Poulet','Tenders','Merguez','Nugget','Cordon Bleu','Kebab','Omelette','Poulet Tandoori','Poulet Curry'];
-    const nbViandes = item.name.includes('3') ? 3 : item.name.includes('2') ? 2 : item.name.includes('Bowl') ? 3 : 1;
+    const nbViandes = item.name.includes('3') ? 3 : item.name.includes('2') ? 2 : item.name.includes('Bowl') ? 2 : 1;
     html += `
     <div class="custom-section">
       <div class="custom-section-title">🥩 Viande${nbViandes>1?'s':''} (${nbViandes} au choix)</div>
@@ -2378,6 +2390,9 @@ let cart = [];
 
 function getItemSummary() {
   let details = [];
+  // Salade viande
+  const saladeViande = document.querySelector('input[name="salade_viande"]:checked');
+  if (saladeViande) details.push(saladeViande.value);
   const base = document.querySelector('[data-group="base"].selected');
   if (base) details.push(`Base ${base.dataset.val}`);
   const taille = document.querySelector('[data-group="taille"].selected');

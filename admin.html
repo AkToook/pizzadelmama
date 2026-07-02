@@ -619,8 +619,23 @@ display:flex;align-items:center;justify-content:center;
 <input type="text" id="editName">
 <label>Description</label>
 <textarea id="editDesc" rows="2"></textarea>
+<div id="priceSimple">
 <label>Prix (€)</label>
 <input type="text" id="editPrice">
+</div>
+<div id="pricePizza" style="display:none">
+<label>Gamme</label>
+<select id="editTier" onchange="updateTierDefaults()">
+<option value="classique">Classique (Junior 9€ / Senior 11€ / Méga 14€)</option>
+<option value="favoris">Favoris (Junior 10€ / Senior 12€ / Méga 15€)</option>
+<option value="chef">Chef (Junior 11€ / Senior 13€ / Méga 16€)</option>
+</select>
+<div style="display:flex;gap:8px;margin:8px 0">
+<div style="flex:1"><label style="font-size:.75rem">Junior (€)</label><input type="text" id="editPriceJunior"></div>
+<div style="flex:1"><label style="font-size:.75rem">Senior (€)</label><input type="text" id="editPriceSenior"></div>
+<div style="flex:1"><label style="font-size:.75rem">Méga (€)</label><input type="text" id="editPriceMega"></div>
+</div>
+</div>
 <label>Image (URL ou upload)</label>
 <input type="text" id="editImage" placeholder="https://... ou cliquez parcourir">
 <input type="file" id="editImageFile" accept="image/*" onchange="handleImageUpload(this)" style="margin-top:-8px;margin-bottom:14px">
@@ -1664,24 +1679,43 @@ function manualPrint(orderId){
 // ===== MENU DATA =====
 const defaultMenu = {
 "pizza":[
-{name:"Margherita",desc:"Mozzarella, sauce tomate",price:"8.50",image:""},
-{name:"4 Fromages",desc:"Mozzarella, melange de 4 fromages",price:"9.50",image:""},
-{name:"Chevre Miel",desc:"Mozzarella, chevre, miel, olives",price:"10.00",image:""},
-{name:"Napolitaine",desc:"Mozzarella, anchois, capres, olives, tomate fraiche",price:"10.00",image:""},
-{name:"Reine",desc:"Mozzarella, jambon, champignons, olives",price:"9.50",image:""},
-{name:"Calzone",desc:"Mozzarella, jambon ou poulet, oeuf",price:"10.00",image:""},
-{name:"Thon",desc:"Mozzarella, thon, olives, oeuf, oignons",price:"10.50",image:""},
-{name:"Hawaienne",desc:"Mozzarella, ananas, jambon, poulet, mais",price:"10.50",image:""},
-{name:"Americaine",desc:"Mozzarella, boeuf hache, poulet, cheddar, oignons",price:"11.00",image:""},
-{name:"Kebab",desc:"Mozzarella, viande kebab, salade, tomate, oignons",price:"11.00",image:""},
-{name:"Orientale",desc:"Mozzarella, poulet, merguez, oeuf, poivrons, olives",price:"11.00",image:""},
-{name:"Royale",desc:"Mozzarella, boeuf hache, poivrons, olives, merguez",price:"11.00",image:""},
-{name:"Raclette",desc:"Mozzarella, lardons, pommes de terre, raclette fondue",price:"11.50",image:""},
-{name:"Pizza Reims",desc:"Mozzarella, lardons, champignons, creme fraiche",price:"11.00",image:""},
-{name:"Vegetarienne",desc:"Mozzarella, champignons, poivrons, aubergines, olives",price:"10.50",image:""},
-{name:"Barbecue",desc:"Mozzarella, boeuf hache, poulet, poivrons, sauce BBQ",price:"12.50",image:""},
-{name:"Cannibale",desc:"Mozzarella, boeuf hache, poulet, chorizo",price:"12.50",image:""},
-{name:"Parma",desc:"Mozzarella, jambon de Parme, copeaux de Grana, roquette",price:"13.00",image:""},
+{name:"Margherita",desc:"Mozzarella, sauce tomate",price:"9.00",tier:"classique",image:""},
+{name:"4 Fromages",desc:"Mozzarella, melange de 4 fromages",price:"9.00",tier:"classique",image:""},
+{name:"Chevre Miel",desc:"Mozzarella, chevre, miel, olives",price:"9.00",tier:"classique",image:""},
+{name:"Napolitaine",desc:"Mozzarella, anchois, capres, olives, tomate fraiche",price:"9.00",tier:"classique",image:""},
+{name:"Reine",desc:"Mozzarella, jambon, champignons, olives",price:"9.00",tier:"classique",image:""},
+{name:"Calzone",desc:"Mozzarella, jambon ou poulet, oeuf",price:"9.00",tier:"classique",image:""},
+{name:"Thon",desc:"Mozzarella, thon, olives, oeuf, oignons",price:"10.00",tier:"favoris",image:""},
+{name:"Hawaienne",desc:"Mozzarella, ananas, jambon, poulet, mais",price:"10.00",tier:"favoris",image:""},
+{name:"Campione",desc:"Mozzarella, champignons, viande hachee, oeuf",price:"10.00",tier:"favoris",image:""},
+{name:"Americaine",desc:"Mozzarella, boeuf hache, poulet, cheddar, oignons",price:"10.00",tier:"favoris",image:""},
+{name:"Kebab",desc:"Mozzarella, viande kebab, salade, tomate, oignons",price:"10.00",tier:"favoris",image:""},
+{name:"Orientale",desc:"Mozzarella, poulet, merguez, oeuf, poivrons, olives",price:"10.00",tier:"favoris",image:""},
+{name:"Paysanne",desc:"Mozzarella, viande hachee, oignons, pommes de terre",price:"10.00",tier:"favoris",image:""},
+{name:"Raclette",desc:"Mozzarella, lardons, pommes de terre, raclette fondue",price:"10.00",tier:"favoris",image:""},
+{name:"Royale",desc:"Mozzarella, boeuf hache, poivrons, olives, merguez",price:"10.00",tier:"favoris",image:""},
+{name:"Romaine",desc:"Mozzarella, lardons, pommes de terre, oeuf, oignons",price:"10.00",tier:"favoris",image:""},
+{name:"Tartiflette",desc:"Mozzarella, poulet, pommes de terre, fromage a raclette",price:"10.00",tier:"favoris",image:""},
+{name:"Campagnarde",desc:"Mozzarella, chorizo, boeuf hache, poivrons",price:"10.00",tier:"favoris",image:""},
+{name:"Pizza Reims",desc:"Mozzarella, lardons, champignons, creme fraiche",price:"10.00",tier:"favoris",image:""},
+{name:"Vegetarienne",desc:"Mozzarella, champignons, poivrons, aubergines, olives, tomate",price:"10.00",tier:"favoris",image:""},
+{name:"Indienne",desc:"Mozzarella, poulet tikka, oignons, coriandre",price:"10.00",tier:"favoris",image:""},
+{name:"Boursin",desc:"Mozzarella, poulet, pommes de terre, champignons, Boursin",price:"10.00",tier:"favoris",image:""},
+{name:"4 Saisons",desc:"Mozzarella, jambon, champignons, poivrons, aubergines, olives",price:"11.00",tier:"chef",image:""},
+{name:"Barbecue",desc:"Mozzarella, boeuf hache, poulet, poivrons, sauce BBQ",price:"11.00",tier:"chef",image:""},
+{name:"Burana",desc:"Mozzarella, jambon, chorizo, pepperoni, chevre, oeuf",price:"11.00",tier:"chef",image:""},
+{name:"Buffalo Boursin",desc:"Mozzarella, viande kebab, tomates, Boursin",price:"11.00",tier:"chef",image:""},
+{name:"Calabraise",desc:"Mozzarella, chorizo, oeuf, olives",price:"11.00",tier:"chef",image:""},
+{name:"Cannibale",desc:"Mozzarella, boeuf hache, poulet, chorizo",price:"11.00",tier:"chef",image:""},
+{name:"Capri",desc:"Mozzarella, pommes de terre, jambon, chevre",price:"11.00",tier:"chef",image:""},
+{name:"Delice",desc:"Mozzarella, poulet, boeuf hache, merguez, champignons, creme",price:"11.00",tier:"chef",image:""},
+{name:"Exotique",desc:"Mozzarella, poulet curry, lardons, pommes de terre, oeuf",price:"11.00",tier:"chef",image:""},
+{name:"Mexicaine",desc:"Mozzarella, pepperoni, poulet curry, olives, oignons",price:"11.00",tier:"chef",image:""},
+{name:"Montagnarde",desc:"Mozzarella, poulet, pommes de terre, lardons, raclette",price:"11.00",tier:"chef",image:""},
+{name:"Milano",desc:"Mozzarella, champignons, viande hachee, 4 fromages",price:"11.00",tier:"chef",image:""},
+{name:"Parma",desc:"Mozzarella, jambon de Parme, copeaux de Grana, roquette",price:"11.00",tier:"chef",image:""},
+{name:"Triple",desc:"Mozzarella, merguez, pepperoni, chorizo, olives",price:"11.00",tier:"chef",image:""},
+{name:"3 Jambon",desc:"Mozzarella, jambon, chorizo, lardons",price:"11.00",tier:"chef",image:""},
 ],
 "fried-chicken":[
 {name:"Filet de Poulet Pane Maison",desc:"Filet de poulet pane fait maison, croustillant",price:"12.00",image:""},
@@ -1691,21 +1725,28 @@ const defaultMenu = {
 {name:"Menu 2 Pers. Tenders x10",desc:"10 tenders + 2 frites + 2 boissons",price:"19.00",image:""},
 ],
 "sandwich":[
-{name:"Tandoori",desc:"Poulet tandoori, crudites, sauce blanche",price:"6.00",image:""},
+{name:"Tandoori",desc:"Poulet tandoori, crudites, sauce blanche",price:"8.00",image:""},
 {name:"Americain",desc:"Poulet pane, frites, crudites",price:"7.00",image:""},
 {name:"Big Americain",desc:"2 steaks, 2 cheddar, oeuf, salade",price:"9.00",image:""},
 {name:"Chicken Cheese Curry",desc:"Poulet curry, cheddar, salade",price:"8.00",image:""},
 ],
+"durum":[
+{name:"Durum Classique",desc:"Galette durum, viande au choix, crudites, sauce",price:"7.00",image:""},
+{name:"Durum Double",desc:"Galette durum, 2 viandes au choix, crudites, sauce",price:"9.00",image:""},
+],
 "burger":[
-{name:"Hamburger",desc:"Steak 90g, cheddar, salade, tomate",price:"7.00",image:""},
-{name:"Big Burger",desc:"2 steaks 90g, cheddar",price:"10.00",image:""},
-{name:"Chicken Crispy",desc:"Crispy Chicken, chevre, salade",price:"10.00",image:""},
-{name:"Beef Chef",desc:"2 crispy, cheddar, salade",price:"13.00",image:""},
+{name:"Hamburger",desc:"Steak 90g, cheddar, crudites",price:"7.00",image:""},
+{name:"Big Burger",desc:"2 steaks 90g, 1 oeuf, 2 cheddar, crudites",price:"10.00",image:""},
+{name:"Chicken Crispy",desc:"Crispy, cheddar, chevre, miel, crudites",price:"10.00",image:""},
+{name:"B&C",desc:"1 steak 90g, crispy, 2 cheddar, oeuf, crudites",price:"10.00",image:""},
+{name:"Beef Chef",desc:"3 steaks, oeuf, 3 cheddars, raclette",price:"13.00",image:""},
+{name:"Big Chicken",desc:"2 crispy, cheddar, oeuf, crudites",price:"9.00",image:""},
 ],
 "tacos":[
 {name:"Tacos 1 Viande",desc:"Galette, fromage fondu, frites, sauce + 1 viande",price:"8.00",image:""},
 {name:"Tacos 2 Viandes",desc:"Galette, fromage fondu, frites, sauce + 2 viandes",price:"10.00",image:""},
 {name:"Tacos 3 Viandes",desc:"Galette, fromage fondu, frites, sauce + 3 viandes",price:"13.00",image:""},
+{name:"Tacos Bowl",desc:"2 viandes au choix, sauce au choix",price:"10.00",image:""},
 ],
 "kids":[
 {name:"Menu Kids",desc:"5 pieces + frites + capri-sun",price:"6.00",image:""},
@@ -1718,27 +1759,35 @@ const defaultMenu = {
 "dessert":[
 {name:"Tiramisu",desc:"Tiramisu maison",price:"3.50",image:""},
 {name:"Tarte au Daim",desc:"Tarte chocolat Daim",price:"3.50",image:""},
-{name:"Haagen-Dazs 100ml",desc:"Glace premium",price:"4.00",image:""},
-{name:"Haagen-Dazs 500ml",desc:"Pot familial",price:"8.00",image:""},
+{name:"Haagen-Dazs 100ml",desc:"Glace premium",price:"4.50",image:""},
+{name:"Haagen-Dazs 500ml",desc:"Pot familial",price:"9.00",image:""},
 ],
 "salade":[
-{name:"Salade",desc:"Salade composee fraiche",price:"9.00",image:""},
+{name:"Salade Cesar",desc:"Salade, tomate, olive, omelette, viande au choix",price:"9.00",image:""},
+{name:"Salade Thon",desc:"Salade, tomate, olive, omelette, thon",price:"9.00",image:""},
+{name:"Salade Saumon",desc:"Salade, tomate, olive, omelette, saumon",price:"9.00",image:""},
+{name:"Salade Nugget",desc:"Salade, tomate, olive, omelette, nuggets",price:"9.00",image:""},
+{name:"Salade Poulet",desc:"Salade, tomate, olive, omelette, poulet",price:"9.00",image:""},
 ],
 "boisson":[
-{name:"Coca-Cola 33cl",desc:"Cannette",price:"1.50",image:""},
-{name:"Coca-Cola Zero 33cl",desc:"Zero sucre",price:"1.50",image:""},
-{name:"Fanta Orange 33cl",desc:"Cannette",price:"1.50",image:""},
-{name:"Sprite 33cl",desc:"Cannette",price:"1.50",image:""},
-{name:"Orangina 33cl",desc:"Cannette",price:"1.50",image:""},
-{name:"Coca-Cola 1.5L",desc:"Bouteille",price:"3.00",image:""},
-{name:"Evian 50cl",desc:"Eau minerale",price:"1.50",image:""},
+{name:"Coca-Cola 33cl",desc:"Cannette",price:"2.00",image:""},
+{name:"Coca-Cola Zero 33cl",desc:"Cannette zero sucre",price:"2.00",image:""},
+{name:"Fanta Orange 33cl",desc:"Cannette",price:"2.00",image:""},
+{name:"Coca Cherry 33cl",desc:"Cannette",price:"2.00",image:""},
+{name:"Orangina 33cl",desc:"Cannette",price:"2.00",image:""},
+{name:"Ice Tea Peche 33cl",desc:"Cannette",price:"2.00",image:""},
+{name:"Oasis Tropical 33cl",desc:"Cannette",price:"2.00",image:""},
+{name:"Eau",desc:"Plate ou gazeuse",price:"1.00",image:""},
+{name:"Coca-Cola 1.5L",desc:"Bouteille",price:"3.50",image:""},
+{name:"Fanta Orange 1.5L",desc:"Bouteille",price:"3.50",image:""},
+{name:"Lipton 1.5L",desc:"Bouteille",price:"3.50",image:""},
 {name:"Capri-Sun",desc:"Pour enfants",price:"1.00",image:""},
 ]
 };
 
 const defaultCatLabels = {
 "pizza":"🍕 Pizzas","fried-chicken":"🍗 Fried Chicken","sandwich":"🥖 Sandwichs",
-"burger":"🍔 Burgers","tacos":"🌮 Tacos","kids":"👶 Kids",
+"durum":"🌯 Durums","burger":"🍔 Burgers","tacos":"🌮 Tacos","kids":"👶 Kids",
 "riz":"🍚 Riz","salade":"🥗 Salades","dessert":"🍰 Desserts","boisson":"🥤 Boissons"
 };
 
@@ -1783,6 +1832,26 @@ async function loadMenuFromFirestore(){
   } catch(e){ console.error('Firestore load error:', e); }
 }
 
+const TIER_DEFAULTS = {
+  classique: {junior:"9.00", senior:"11.00", mega:"14.00"},
+  favoris:   {junior:"10.00", senior:"12.00", mega:"15.00"},
+  chef:      {junior:"11.00", senior:"13.00", mega:"16.00"}
+};
+
+function updateTierDefaults(){
+  const tier = document.getElementById('editTier').value;
+  const d = TIER_DEFAULTS[tier];
+  // Only update if fields are empty or match a tier default (don't overwrite custom)
+  const jf = document.getElementById('editPriceJunior');
+  const sf = document.getElementById('editPriceSenior');
+  const mf = document.getElementById('editPriceMega');
+  const allDefaults = Object.values(TIER_DEFAULTS);
+  const isDefault = v => allDefaults.some(t => t.junior===v || t.senior===v || t.mega===v) || !v;
+  if(isDefault(jf.value)) jf.value = d.junior;
+  if(isDefault(sf.value)) sf.value = d.senior;
+  if(isDefault(mf.value)) mf.value = d.mega;
+}
+
 function initEditor(){
   catLabels = getCatLabels();
   const tabs = document.getElementById('editorTabs');
@@ -1813,7 +1882,7 @@ function renderEditorItems(){
     '<div class="item-card-info">' +
       '<h4>'+item.name+'</h4>' +
       '<p>'+item.desc+'</p>' +
-      '<span class="price-tag">'+item.price+'€</span>' +
+      (currentEditorCat==='pizza' && item.tier ? '<span class="price-tag" style="font-size:.7rem">J:'+((item.customPrices&&item.customPrices.junior)||TIER_DEFAULTS[item.tier].junior)+'€ S:'+((item.customPrices&&item.customPrices.senior)||TIER_DEFAULTS[item.tier].senior)+'€ M:'+((item.customPrices&&item.customPrices.mega)||TIER_DEFAULTS[item.tier].mega)+'€</span><span style="font-size:.65rem;color:#d4a855;display:block;margin-top:2px">'+item.tier.toUpperCase()+'</span>' : '<span class="price-tag">'+item.price+'€</span>') +
       '<div class="item-actions">' +
         '<button class="btn-edit" onclick="openEditModal('+i+')">✏️ Modifier</button>' +
         '<button class="btn-del" onclick="deleteItem('+i+')">🗑️ Supprimer</button>' +
@@ -1829,8 +1898,22 @@ function openEditModal(index){
   document.getElementById('modalTitle').textContent = 'Modifier: ' + item.name;
   document.getElementById('editName').value = item.name;
   document.getElementById('editDesc').value = item.desc;
-  document.getElementById('editPrice').value = item.price;
   document.getElementById('editImage').value = item.image || '';
+  // Pizza: show tier + 3 size prices
+  if(currentEditorCat==='pizza' && item.tier){
+    document.getElementById('priceSimple').style.display='none';
+    document.getElementById('pricePizza').style.display='block';
+    document.getElementById('editTier').value = item.tier;
+    const d = TIER_DEFAULTS[item.tier];
+    document.getElementById('editPriceJunior').value = (item.customPrices&&item.customPrices.junior) || d.junior;
+    document.getElementById('editPriceSenior').value = (item.customPrices&&item.customPrices.senior) || d.senior;
+    document.getElementById('editPriceMega').value = (item.customPrices&&item.customPrices.mega) || d.mega;
+    document.getElementById('editPrice').value = item.price || d.junior;
+  } else {
+    document.getElementById('priceSimple').style.display='block';
+    document.getElementById('pricePizza').style.display='none';
+    document.getElementById('editPrice').value = item.price;
+  }
   document.getElementById('editModal').classList.add('open');
 }
 
@@ -1841,6 +1924,15 @@ function openAddModal(){
   document.getElementById('editDesc').value = '';
   document.getElementById('editPrice').value = '';
   document.getElementById('editImage').value = '';
+  if(currentEditorCat==='pizza'){
+    document.getElementById('priceSimple').style.display='none';
+    document.getElementById('pricePizza').style.display='block';
+    document.getElementById('editTier').value = 'classique';
+    updateTierDefaults();
+  } else {
+    document.getElementById('priceSimple').style.display='block';
+    document.getElementById('pricePizza').style.display='none';
+  }
   document.getElementById('editModal').classList.add('open');
 }
 
@@ -1856,6 +1948,19 @@ function saveItem(){
     price: document.getElementById('editPrice').value,
     image: document.getElementById('editImage').value,
   };
+  // Pizza: save tier + custom prices
+  if(currentEditorCat==='pizza'){
+    item.tier = document.getElementById('editTier').value;
+    const d = TIER_DEFAULTS[item.tier];
+    const pj = document.getElementById('editPriceJunior').value;
+    const ps = document.getElementById('editPriceSenior').value;
+    const pm = document.getElementById('editPriceMega').value;
+    item.price = pj || d.junior; // base price = junior
+    // Only store customPrices if different from tier defaults
+    if(pj !== d.junior || ps !== d.senior || pm !== d.mega){
+      item.customPrices = {junior: pj, senior: ps, mega: pm};
+    }
+  }
   if(!menu[currentEditorCat]) menu[currentEditorCat] = [];
   if(editingIndex >= 0){
     menu[currentEditorCat][editingIndex] = item;
