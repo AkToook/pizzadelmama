@@ -1655,7 +1655,7 @@ const menuData = {
         {name:"Campagnarde",desc:"Mozzarella, chorizo, bœuf haché, poivrons",price:"10.00",tier:"favoris"},
         {name:"Pizza Reims",desc:"Mozzarella, lardons, champignons, crème fraîche",price:"10.00",tier:"favoris"},
         {name:"Végétarienne",desc:"Mozzarella, champignons, poivrons, aubergines grillées, olives, tomate fraîche",price:"10.00",tier:"favoris"},
-        {name:"Indienne",desc:"Mozzarella, poulet tikka, oignons, coriandre",price:"10.00",tier:"favoris"},
+        {name:"Indienne",desc:"Mozzarella, poulet tandoori, poivrons, oignons",price:"10.00",tier:"favoris"},
         {name:"Boursin",desc:"Mozzarella, poulet, pommes de terre, champignons, Boursin",price:"10.00",tier:"favoris"},
       ]
     },
@@ -1666,19 +1666,22 @@ const menuData = {
       items: [
         {name:"4 Saisons",desc:"Mozzarella, jambon, champignons, poivrons, aubergines grillées, olives, tomate fraîche",price:"11.00",tier:"chef"},
         {name:"Barbecue",desc:"Mozzarella, bœuf haché, poulet, poivrons, sauce BBQ",price:"11.00",tier:"chef"},
-        {name:"Burana",desc:"Mozzarella, jambon, chorizo, pepperoni, chèvre, œuf",price:"11.00",tier:"chef"},
+        {name:"Buruna",desc:"Mozzarella, jambon, chorizo, pepperoni, chèvre, œuf",price:"11.00",tier:"chef"},
         {name:"Buffalo Boursin",desc:"Mozzarella, viande kebab, tomates, Boursin",price:"11.00",tier:"chef"},
-        {name:"Calabraise",desc:"Mozzarella, chorizo, œuf, olives",price:"11.00",tier:"chef"},
+        {name:"Calabrese",desc:"Mozzarella, chorizo, œuf, olives",price:"11.00",tier:"chef"},
         {name:"Cannibale",desc:"Mozzarella, bœuf haché, poulet, chorizo",price:"11.00",tier:"chef"},
         {name:"Capri",desc:"Mozzarella, pommes de terre, jambon, chèvre",price:"11.00",tier:"chef"},
-        {name:"Délice",desc:"Mozzarella, poulet, bœuf haché, merguez, champignons, crème",price:"11.00",tier:"chef"},
+        {name:"Délice",desc:"Mozzarella, jambon, pommes de terre, viande hachée, cheddar, boursin",price:"11.00",tier:"chef"},
         {name:"Exotique",desc:"Mozzarella, poulet curry, lardons, pommes de terre, œuf",price:"11.00",tier:"chef"},
         {name:"Mexicaine",desc:"Mozzarella, pepperoni, poulet curry, olives, oignons",price:"11.00",tier:"chef"},
-        {name:"Montagnarde",desc:"Mozzarella, poulet, pommes de terre, lardons, raclette",price:"11.00",tier:"chef"},
+        {name:"Montagnarde",desc:"Mozzarella, jambon, champignons, lardons, pommes de terre, reblochon",price:"11.00",tier:"chef"},
         {name:"Milano",desc:"Mozzarella, champignons, viande hachée, mélange de 4 fromages",price:"11.00",tier:"chef"},
         {name:"Parma",desc:"Mozzarella, jambon de Parme, copeaux de Grana, roquette",price:"11.00",tier:"chef"},
         {name:"Triple",desc:"Mozzarella, merguez, pepperoni, chorizo, olives",price:"11.00",tier:"chef"},
         {name:"3 Jambon",desc:"Mozzarella, jambon, chorizo, lardons",price:"11.00",tier:"chef"},
+        {name:"Ceylanaise",desc:"Sauce curry, mozzarella, poulet mariné curry, poulet tandoori, olives, poivrons, oignons",price:"11.00",tier:"chef"},
+        {name:"Dallas",desc:"Mozzarella, poulet, bœuf haché, merguez, champignons, olives",price:"11.00",tier:"chef"},
+        {name:"Saumon",desc:"Mozzarella, saumon fumé, olives",price:"11.00",tier:"chef"},
       ]
     }
   ]
@@ -1695,10 +1698,11 @@ const menuData = {
 "sandwich": {
   note: "Servis avec pain maison · Frites +1€ · Boisson +1€",
   items: [
-    {name:"Sandwich Tandoori",desc:"Poulet tandoori, crudités, sauce blanche",price:"8.00"},
-    {name:"Américain",desc:"Poulet pané, frites, crudités, sauce au choix",price:"7.00"},
+    {name:"Sandwich Tandoori",desc:"Poulet tandoori, cheddar, crudités, sauce blanche",price:"8.00"},
+    {name:"Américain",desc:"Steak haché 90g, cheddar, salade, tomate, oignon, sauce au choix",price:"7.00"},
     {name:"Big Américain",desc:"2 steaks hachés (50g), 2 cheddar, œuf, salade, tomate, oignon",price:"9.00"},
     {name:"Chicken Cheese Curry",desc:"Poulet curry, cheddar, salade, tomate, sauce curry",price:"8.00"},
+    {name:"Wrap Menu",desc:"2 tenders, cheddar, crudités, sauce blanche",price:"9.00"},
   ]
 },
 "durum": {
@@ -1724,7 +1728,7 @@ const menuData = {
   items: [
     {name:"Tacos 1 Viande",desc:"Galette, fromage fondu, frites, sauce au choix + 1 viande",price:"8.00"},
     {name:"Tacos 2 Viandes",desc:"Galette, fromage fondu, frites, sauce au choix + 2 viandes",price:"10.00"},
-    {name:"Tacos 3 Viandes",desc:"Galette, fromage fondu, frites, sauce au choix + 3 viandes",price:"13.00"},
+    {name:"Tacos 3 Viandes",desc:"Galette, fromage fondu, frites, sauce au choix + 3 viandes",price:"12.00"},
     {name:"Tacos Bowl",desc:"2 viandes au choix, sauce au choix",price:"10.00"},
   ]
 },
@@ -1735,9 +1739,10 @@ const menuData = {
 },
 "riz": {
   items: [
-    {name:"Riz Krousty",desc:"Riz blanc, sauce blanche, tenders, oignon frit, cheddar, sauce au choix",price:"10.00"},
-    {name:"Riz Chicken Tandoori",desc:"Riz blanc, poulet tandoori, crudités, sauce blanche",price:"12.00"},
-    {name:"Riz Chicken Curry",desc:"Riz blanc, poulet curry, légumes, sauce curry maison",price:"12.00"},
+    {name:"Riz Krousty",desc:"Riz blanc, sauce blanche, tenders, oignon frit, cheddar, sauce au choix + canette 33cl",price:"10.00"},
+    {name:"Riz Chicken Tandoori",desc:"Riz blanc, poulet tandoori, crudités, sauce blanche + canette 33cl",price:"12.00"},
+    {name:"Riz Chicken Curry",desc:"Riz blanc, poulet curry, légumes, sauce curry maison + canette 33cl",price:"12.00"},
+    {name:"Defsoce",desc:"Viande hachée ou poulet ou kebab ou merguez + boisson (supplément viande +2€)",price:"12.00"},
   ]
 },
 "salade": {
@@ -1747,7 +1752,7 @@ const menuData = {
 },
 "dessert": {
   items: [
-    {name:"Tiramisu",desc:"Tiramisu maison crémeux",price:"3.50"},
+    {name:"Tiramisu",desc:"Tiramisu maison crémeux",price:"4.00"},
     {name:"Tarte au Daim",desc:"Tarte croustillante au chocolat Daim",price:"3.50"},
     {name:"Häagen-Dazs 100ml",desc:"Glace premium, parfum au choix",price:"4.50"},
     {name:"Häagen-Dazs 500ml",desc:"Pot familial, parfum au choix",price:"9.00"},
@@ -2001,7 +2006,14 @@ const upsellRules = {
   burger: { title: '🍔 Complétez votre burger !', sections: [
     {type:'addon', heading:'Un supplément ?', items:[
       {label:'🍟 Frites', price:1},
-      {label:'🥤 Boisson', price:1}
+      {label:'🥤 Boisson', price:1},
+      {label:'🧀 Raclette', price:1},
+      {label:'🧀 Reblochon', price:1},
+      {label:'🧀 Cheddar', price:1},
+      {label:'🧀 Chèvre', price:1},
+      {label:'🍯 Miel', price:1},
+      {label:'🥚 Œuf', price:1},
+      {label:'🥩 Steak 90g', price:2}
     ]},
     {type:'redirect', heading:'Envie d\'une touche sucrée ?', items:[
       {label:'🍰 Voir les Desserts', cat:'dessert', style:'secondary'}

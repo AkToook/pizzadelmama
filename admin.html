@@ -626,9 +626,9 @@ display:flex;align-items:center;justify-content:center;
 <div id="pricePizza" style="display:none">
 <label>Gamme</label>
 <select id="editTier" onchange="updateTierDefaults()">
-<option value="classique">Classique (Junior 9€ / Senior 11€ / Méga 14€)</option>
-<option value="favoris">Favoris (Junior 10€ / Senior 12€ / Méga 15€)</option>
-<option value="chef">Chef (Junior 11€ / Senior 13€ / Méga 16€)</option>
+<option value="classique">Classique (Junior 9€ / Senior 11€ / Méga 18€)</option>
+<option value="favoris">Favoris (Junior 10€ / Senior 12€ / Méga 19€)</option>
+<option value="chef">Chef (Junior 11€ / Senior 13€ / Méga 20€)</option>
 </select>
 <div style="display:flex;gap:8px;margin:8px 0">
 <div style="flex:1"><label style="font-size:.75rem">Junior (€)</label><input type="text" id="editPriceJunior"></div>
@@ -1699,23 +1699,26 @@ const defaultMenu = {
 {name:"Campagnarde",desc:"Mozzarella, chorizo, boeuf hache, poivrons",price:"10.00",tier:"favoris",image:""},
 {name:"Pizza Reims",desc:"Mozzarella, lardons, champignons, creme fraiche",price:"10.00",tier:"favoris",image:""},
 {name:"Vegetarienne",desc:"Mozzarella, champignons, poivrons, aubergines, olives, tomate",price:"10.00",tier:"favoris",image:""},
-{name:"Indienne",desc:"Mozzarella, poulet tikka, oignons, coriandre",price:"10.00",tier:"favoris",image:""},
+{name:"Indienne",desc:"Mozzarella, poulet tandoori, poivrons, oignons",price:"10.00",tier:"favoris",image:""},
 {name:"Boursin",desc:"Mozzarella, poulet, pommes de terre, champignons, Boursin",price:"10.00",tier:"favoris",image:""},
 {name:"4 Saisons",desc:"Mozzarella, jambon, champignons, poivrons, aubergines, olives",price:"11.00",tier:"chef",image:""},
 {name:"Barbecue",desc:"Mozzarella, boeuf hache, poulet, poivrons, sauce BBQ",price:"11.00",tier:"chef",image:""},
-{name:"Burana",desc:"Mozzarella, jambon, chorizo, pepperoni, chevre, oeuf",price:"11.00",tier:"chef",image:""},
+{name:"Buruna",desc:"Mozzarella, jambon, chorizo, pepperoni, chevre, oeuf",price:"11.00",tier:"chef",image:""},
 {name:"Buffalo Boursin",desc:"Mozzarella, viande kebab, tomates, Boursin",price:"11.00",tier:"chef",image:""},
-{name:"Calabraise",desc:"Mozzarella, chorizo, oeuf, olives",price:"11.00",tier:"chef",image:""},
+{name:"Calabrese",desc:"Mozzarella, chorizo, oeuf, olives",price:"11.00",tier:"chef",image:""},
 {name:"Cannibale",desc:"Mozzarella, boeuf hache, poulet, chorizo",price:"11.00",tier:"chef",image:""},
 {name:"Capri",desc:"Mozzarella, pommes de terre, jambon, chevre",price:"11.00",tier:"chef",image:""},
-{name:"Delice",desc:"Mozzarella, poulet, boeuf hache, merguez, champignons, creme",price:"11.00",tier:"chef",image:""},
+{name:"Delice",desc:"Mozzarella, jambon, pommes de terre, viande hachee, cheddar, boursin",price:"11.00",tier:"chef",image:""},
 {name:"Exotique",desc:"Mozzarella, poulet curry, lardons, pommes de terre, oeuf",price:"11.00",tier:"chef",image:""},
 {name:"Mexicaine",desc:"Mozzarella, pepperoni, poulet curry, olives, oignons",price:"11.00",tier:"chef",image:""},
-{name:"Montagnarde",desc:"Mozzarella, poulet, pommes de terre, lardons, raclette",price:"11.00",tier:"chef",image:""},
+{name:"Montagnarde",desc:"Mozzarella, jambon, champignons, lardons, pommes de terre, reblochon",price:"11.00",tier:"chef",image:""},
 {name:"Milano",desc:"Mozzarella, champignons, viande hachee, 4 fromages",price:"11.00",tier:"chef",image:""},
 {name:"Parma",desc:"Mozzarella, jambon de Parme, copeaux de Grana, roquette",price:"11.00",tier:"chef",image:""},
 {name:"Triple",desc:"Mozzarella, merguez, pepperoni, chorizo, olives",price:"11.00",tier:"chef",image:""},
 {name:"3 Jambon",desc:"Mozzarella, jambon, chorizo, lardons",price:"11.00",tier:"chef",image:""},
+{name:"Ceylanaise",desc:"Sauce curry, poulet marine curry, poulet tandoori, olives, poivrons, oignons",price:"11.00",tier:"chef",image:""},
+{name:"Dallas",desc:"Mozzarella, poulet, boeuf hache, merguez, champignons, olives",price:"11.00",tier:"chef",image:""},
+{name:"Saumon",desc:"Mozzarella, saumon fume, olives",price:"11.00",tier:"chef",image:""},
 ],
 "fried-chicken":[
 {name:"Filet de Poulet Pane Maison",desc:"Filet de poulet pane fait maison, croustillant",price:"12.00",image:""},
@@ -1725,10 +1728,11 @@ const defaultMenu = {
 {name:"Menu 2 Pers. Tenders x10",desc:"10 tenders + 2 frites + 2 boissons",price:"19.00",image:""},
 ],
 "sandwich":[
-{name:"Tandoori",desc:"Poulet tandoori, crudites, sauce blanche",price:"8.00",image:""},
-{name:"Americain",desc:"Poulet pane, frites, crudites",price:"7.00",image:""},
+{name:"Tandoori",desc:"Poulet tandoori, cheddar, crudites, sauce blanche",price:"8.00",image:""},
+{name:"Americain",desc:"Steak hache 90g, cheddar, salade, tomate, oignon",price:"7.00",image:""},
 {name:"Big Americain",desc:"2 steaks, 2 cheddar, oeuf, salade",price:"9.00",image:""},
 {name:"Chicken Cheese Curry",desc:"Poulet curry, cheddar, salade",price:"8.00",image:""},
+{name:"Wrap Menu",desc:"2 tenders, cheddar, crudites, sauce blanche",price:"9.00",image:""},
 ],
 "durum":[
 {name:"Durum Classique",desc:"Galette durum, viande au choix, crudites, sauce",price:"7.00",image:""},
@@ -1745,19 +1749,20 @@ const defaultMenu = {
 "tacos":[
 {name:"Tacos 1 Viande",desc:"Galette, fromage fondu, frites, sauce + 1 viande",price:"8.00",image:""},
 {name:"Tacos 2 Viandes",desc:"Galette, fromage fondu, frites, sauce + 2 viandes",price:"10.00",image:""},
-{name:"Tacos 3 Viandes",desc:"Galette, fromage fondu, frites, sauce + 3 viandes",price:"13.00",image:""},
+{name:"Tacos 3 Viandes",desc:"Galette, fromage fondu, frites, sauce + 3 viandes",price:"12.00",image:""},
 {name:"Tacos Bowl",desc:"2 viandes au choix, sauce au choix",price:"10.00",image:""},
 ],
 "kids":[
 {name:"Menu Kids",desc:"5 pieces + frites + capri-sun",price:"6.00",image:""},
 ],
 "riz":[
-{name:"Riz Krousty",desc:"Riz blanc, tenders, oignon frit, cheddar",price:"10.00",image:""},
-{name:"Riz Chicken Tandoori",desc:"Riz, poulet tandoori, crudites",price:"12.00",image:""},
-{name:"Riz Chicken Curry",desc:"Riz, poulet curry, legumes",price:"12.00",image:""},
+{name:"Riz Krousty",desc:"Riz blanc, tenders, oignon frit, cheddar + canette 33cl",price:"10.00",image:""},
+{name:"Riz Chicken Tandoori",desc:"Riz, poulet tandoori, crudites + canette 33cl",price:"12.00",image:""},
+{name:"Riz Chicken Curry",desc:"Riz, poulet curry, legumes + canette 33cl",price:"12.00",image:""},
+{name:"Defsoce",desc:"Viande hachee ou poulet ou kebab ou merguez + boisson",price:"12.00",image:""},
 ],
 "dessert":[
-{name:"Tiramisu",desc:"Tiramisu maison",price:"3.50",image:""},
+{name:"Tiramisu",desc:"Tiramisu maison",price:"4.00",image:""},
 {name:"Tarte au Daim",desc:"Tarte chocolat Daim",price:"3.50",image:""},
 {name:"Haagen-Dazs 100ml",desc:"Glace premium",price:"4.50",image:""},
 {name:"Haagen-Dazs 500ml",desc:"Pot familial",price:"9.00",image:""},
@@ -1833,9 +1838,9 @@ async function loadMenuFromFirestore(){
 }
 
 const TIER_DEFAULTS = {
-  classique: {junior:"9.00", senior:"11.00", mega:"14.00"},
-  favoris:   {junior:"10.00", senior:"12.00", mega:"15.00"},
-  chef:      {junior:"11.00", senior:"13.00", mega:"16.00"}
+  classique: {junior:"9.00", senior:"11.00", mega:"18.00"},
+  favoris:   {junior:"10.00", senior:"12.00", mega:"19.00"},
+  chef:      {junior:"11.00", senior:"13.00", mega:"20.00"}
 };
 
 function updateTierDefaults(){
