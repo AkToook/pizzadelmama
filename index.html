@@ -2439,9 +2439,23 @@ function addToCart() {
   }
 }
 
+function checkRestaurantStatus() {
+  const open = isRestaurantOpen();
+  const banner = document.getElementById('closedBanner');
+  const btn = document.getElementById('cartCheckoutBtn');
+  if (banner) banner.style.display = open ? 'none' : 'block';
+  if (btn) {
+    btn.disabled = !open;
+    btn.style.opacity = open ? '1' : '0.4';
+    btn.style.cursor = open ? 'pointer' : 'not-allowed';
+  }
+}
+setInterval(checkRestaurantStatus, 30000);
+
 function updateCartUI() {
   const count = cart.length;
   document.getElementById('cartCount').textContent = count;
+  checkRestaurantStatus();
   document.getElementById('cartCountMobile').textContent = count;
   document.getElementById('cartFab').style.display = count > 0 ? 'flex' : 'none';
 
@@ -2498,8 +2512,21 @@ function toggleCart() {
 }
 
 // ===== CHECKOUT =====
+function isRestaurantOpen() {
+  const now = new Date();
+  const h = now.getHours();
+  const m = now.getMinutes();
+  const t = h * 60 + m;
+  // 11:00-14:00 = 660-840, 18:00-23:00 = 1080-1380
+  return (t >= 660 && t < 840) || (t >= 1080 && t < 1380);
+}
+
 function openCheckout() {
   if (!cart.length) return;
+  if (!isRestaurantOpen()) {
+    alert('\ud83d\udd50 Le restaurant est actuellement ferme.\n\nHoraires :\n\u2022 11h00 - 14h00\n\u2022 18h00 - 23h00\n\nRevenez pendant les heures d\'ouverture pour commander.');
+    return;
+  }
   toggleCart();
   const summary = document.getElementById('checkoutSummary');
   const result = applyCartRules();
