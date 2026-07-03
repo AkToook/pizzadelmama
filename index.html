@@ -268,8 +268,8 @@ display:flex;align-items:center;gap:12px;
 @keyframes scroll-left{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
 
 /* ===== SECTION COMMON ===== */
-section{padding:100px 24px}
-.section-header{text-align:center;margin-bottom:60px}
+section{padding:60px 24px}
+.section-header{text-align:center;margin-bottom:36px}
 .section-header h2{
 font-family:var(--font-display);
 font-size:clamp(2.2rem,5vw,3.5rem);
@@ -502,7 +502,7 @@ opacity:0;pointer-events:none;transition:opacity .3s;
 .mobile-close{position:absolute;top:60px;right:24px;background:none;border:none;color:var(--white);font-size:2rem;cursor:pointer}
 
 /* ===== ANIMATIONS ===== */
-.reveal{opacity:0;transform:translateY(30px);transition:all .6s cubic-bezier(.16,1,.3,1)}
+.reveal{opacity:0;transform:translateY(20px);transition:all .5s cubic-bezier(.16,1,.3,1)}
 .reveal.visible{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){
 .reveal{opacity:1;transform:none;transition:none}
@@ -2899,7 +2899,7 @@ document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 50)
 // Reveal on scroll
 const observer = new IntersectionObserver(entries => {
 entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }});
-}, {threshold: 0.1});
+}, {threshold: 0.05});
 document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
 // Parse all emojis to Twemoji (iOS-style)
@@ -2911,5 +2911,9 @@ renderMenu = function(cat){ origRender(cat); parseEmojis(document.getElementById
 
 </script>
 
+<script>
+// Fallback: force all reveal elements visible after 1.5s
+setTimeout(function(){document.querySelectorAll('.reveal:not(.visible)').forEach(function(el){el.classList.add('visible')})},1500);
+</script>
 </body>
 </html>
