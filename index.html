@@ -2263,6 +2263,37 @@ function openCustom(item, cat) {
     </div>`;
   }
 
+  // ---- DURUM ----
+  else if (cat === 'durum') {
+    const viandes = ['Steak Haché','Poulet','Tenders','Merguez','Nugget','Cordon Bleu','Kebab','Omelette','Poulet Tandoori','Poulet Curry'];
+    const nbViandes = item.name.includes('Double') ? 2 : 1;
+    html += `
+    <div class="custom-section">
+      <div class="custom-section-title">🥩 Viande${nbViandes>1?'s':''} (${nbViandes} au choix)</div>
+      <div class="custom-options">
+        ${viandes.map(v => `<div class="custom-opt" data-group="viande" data-val="${v}" data-max="${nbViandes}" onclick="toggleMulti(this,${nbViandes})">${v}</div>`).join('')}
+      </div>
+    </div>
+    <div class="custom-section">
+      <div class="custom-section-title">🥫 Sauce au choix</div>
+      <div class="custom-options sauce-grid">
+        ${allSauces.map(s => `<div class="custom-opt" data-group="sauce" data-val="${s}" data-max="1" onclick="toggleMulti(this,1)">${s}</div>`).join('')}
+      </div>
+    </div>
+    <div class="custom-section">
+      <div class="custom-section-title">🍟 Accompagnement</div>
+      <div class="custom-options">
+        <div class="custom-opt" data-group="accomp" data-val="Frites" data-extra="1" onclick="selectOpt(this)">Frites <span class="extra">+1€</span></div>
+        <div class="custom-opt" data-group="accomp" data-val="Boisson" data-extra="1" onclick="selectOpt(this)">Boisson <span class="extra">+1€</span></div>
+        <div class="custom-opt" data-group="accomp" data-val="Menu Frites + Boisson" data-extra="2" onclick="selectOpt(this)">Menu Frites + Boisson <span class="extra">+2€</span></div>
+      </div>
+    </div>
+    <div class="custom-section">
+      <div class="custom-section-title">📝 Demandes spéciales</div>
+      <textarea class="custom-textarea" placeholder="Précisions..." id="customNotes"></textarea>
+    </div>`;
+  }
+
   // ---- SANDWICH / BURGER ----
   else if (cat === 'sandwich' || cat === 'burger') {
     html += `
@@ -2342,6 +2373,26 @@ function openCustom(item, cat) {
     </div>
     <div class="custom-section">
       <div class="custom-section-title">📝 Demandes spéciales</div>
+      <textarea class="custom-textarea" placeholder="Précisions, allergies..." id="customNotes"></textarea>
+    </div>`;
+  }
+
+  // ---- RIZ ----
+  else if (cat === 'riz') {
+    const boissons33 = ['Coca-Cola','Coca-Cola Zero','Coca Cherry','Fanta Orange','Orangina','Ice Tea Pêche','Oasis Tropical','Eau'];
+    html += `
+    <div class="custom-section" style="text-align:center;padding:20px 0">
+      <p style="color:var(--white-dim);font-size:.95rem">${item.desc}</p>
+      <p style="font-family:var(--font-display);font-size:2rem;color:var(--gold);margin-top:12px">${item.price}€</p>
+    </div>
+    <div class="custom-section">
+      <div class="custom-section-title">🥤 Canette incluse (au choix)</div>
+      <div class="custom-options sauce-grid">
+        ${boissons33.map(b => `<div class="custom-opt" data-group="boisson1" data-val="${b}" onclick="selectOpt(this)">${b}</div>`).join('')}
+      </div>
+    </div>
+    <div class="custom-section">
+      <div class="custom-section-title">📝 Demande spéciale</div>
       <textarea class="custom-textarea" placeholder="Précisions, allergies..." id="customNotes"></textarea>
     </div>`;
   }
@@ -2450,6 +2501,12 @@ function getItemSummary() {
   if (viandes.length) details.push([...viandes].map(v=>v.dataset.val).join(', '));
   const sauces = document.querySelectorAll('[data-group="sauce"].selected');
   if (sauces.length) details.push('Sauce: ' + [...sauces].map(s=>s.dataset.val).join(', '));
+  const accomp = document.querySelector('[data-group="accomp"].selected');
+  if (accomp) details.push(accomp.dataset.val);
+  const gratinage = document.querySelector('[data-group="gratinage"].selected');
+  if (gratinage && gratinage.dataset.val !== 'Aucun') details.push('Gratinage: ' + gratinage.dataset.val);
+  const pieces = document.querySelector('[data-group="pieces"].selected');
+  if (pieces) details.push(pieces.dataset.val);
   const boisson1 = document.querySelector('[data-group="boisson1"].selected');
   if (boisson1) details.push('Boisson: ' + boisson1.dataset.val);
   const boisson2 = document.querySelector('[data-group="boisson2"].selected');
