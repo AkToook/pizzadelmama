@@ -1173,8 +1173,8 @@ Commander
 <div class="hours-grid">
 <div class="hours-card reveal">
 <h3>🏠 Restaurant & 🛵 Livraison</h3>
-<div class="hours-row"><span class="day">Tous les jours (7j/7)</span><span class="time">11h00 - 14h00</span></div>
-<div class="hours-row"><span class="day">Tous les jours (7j/7)</span><span class="time">18h00 - 23h00</span></div>
+<div class="hours-row"><span class="day">Tous les jours (7j/7)</span><span class="time">11h30 - 13h45</span></div>
+<div class="hours-row"><span class="day">Tous les jours (7j/7)</span><span class="time">17h45 - 22h30</span></div>
 </div>
 <div class="hours-card reveal" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px">
 <svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:360px;border-radius:12px;overflow:hidden">
@@ -1276,7 +1276,7 @@ WhatsApp
 </div>
 <div class="contact-item">
 <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg></div>
-<div><h4>Horaires</h4><p>7j/7 : 11h-14h & 18h-23h</p></div>
+<div><h4>Horaires</h4><p>7j/7 : 11h30-13h45 & 17h45-22h30</p></div>
 </div>
 </div>
 <div class="contact-map">
@@ -2529,14 +2529,14 @@ function isRestaurantOpen() {
   const h = now.getHours();
   const m = now.getMinutes();
   const t = h * 60 + m;
-  // 11:00-14:00 = 660-840, 18:00-23:00 = 1080-1380
-  return (t >= 660 && t < 840) || (t >= 1080 && t < 1380);
+  // 11:30-13:45 = 690-825, 17:45-22:30 = 1065-1350
+  return (t >= 690 && t < 825) || (t >= 1065 && t < 1350);
 }
 
 function openCheckout() {
   if (!cart.length) return;
   if (!isRestaurantOpen()) {
-    alert('\ud83d\udd50 Le restaurant est actuellement ferme.\n\nHoraires :\n\u2022 11h00 - 14h00\n\u2022 18h00 - 23h00\n\nRevenez pendant les heures d\'ouverture pour commander.');
+    alert('\ud83d\udd50 Le restaurant est actuellement ferme.\n\nHoraires :\n\u2022 11h30 - 13h45\n\u2022 17h45 - 22h30\n\nRevenez pendant les heures d\'ouverture pour commander.');
     return;
   }
   toggleCart();
