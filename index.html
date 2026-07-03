@@ -2275,8 +2275,8 @@ function openCustom(item, cat) {
     <div class="custom-section">
       <div class="custom-section-title">🍟 Accompagnement</div>
       <div class="custom-options">
-        <div class="custom-opt" data-group="accomp" data-val="Frites" data-extra="1.50" onclick="selectOpt(this)">Frites <span class="extra">+1.50€</span></div>
-        <div class="custom-opt" data-group="accomp" data-val="Boisson" data-extra="1.50" onclick="selectOpt(this)">Boisson <span class="extra">+1.50€</span></div>
+        <div class="custom-opt" data-group="accomp" data-val="Frites" data-extra="1" onclick="selectOpt(this)">Frites <span class="extra">+1€</span></div>
+        <div class="custom-opt" data-group="accomp" data-val="Boisson" data-extra="1" onclick="selectOpt(this)">Boisson <span class="extra">+1€</span></div>
         <div class="custom-opt" data-group="accomp" data-val="Menu Frites + Boisson" data-extra="2" onclick="selectOpt(this)">Menu Frites + Boisson <span class="extra">+2€</span></div>
       </div>
     </div>
@@ -2346,7 +2346,23 @@ function openCustom(item, cat) {
     </div>`;
   }
 
-  // ---- OTHER (kids, riz, dessert, boisson) ----
+  // ---- MENU ENFANT ----
+  else if (cat === 'menu-enfant') {
+    html += \`
+    <div class="custom-section">
+      <div class="custom-section-title">🍗 Choix des pièces</div>
+      <div class="custom-options">
+        <div class="custom-opt" data-group="pieces" data-val="Nuggets" onclick="selectOpt(this)">Nuggets</div>
+        <div class="custom-opt" data-group="pieces" data-val="Tenders" onclick="selectOpt(this)">Tenders</div>
+      </div>
+    </div>
+    <div class="custom-section">
+      <div class="custom-section-title">📝 Demande spéciale</div>
+      <textarea class="custom-textarea" placeholder="Précisions, allergies..." id="customNotes"></textarea>
+    </div>\`;
+  }
+
+  // ---- OTHER (riz, dessert, boisson) ----
   else {
     html += `
     <div class="custom-section" style="text-align:center;padding:20px 0">
