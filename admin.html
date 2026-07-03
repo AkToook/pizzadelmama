@@ -1796,6 +1796,9 @@ const defaultCatLabels = {
 "riz":"🍚 Riz","salade":"🥗 Salades","dessert":"🍰 Desserts","boisson":"🥤 Boissons"
 };
 
+// Version du menu — incrementer a chaque mise a jour du defaultMenu
+const MENU_VERSION = 2;
+
 function getCatLabels(){
   const stored = localStorage.getItem('npr_catLabels');
   return stored ? JSON.parse(stored) : {...defaultCatLabels};
@@ -1817,22 +1820,60 @@ function saveMenu(menu){
   db.collection('config').doc('menu').set({data: JSON.stringify(menu), updatedAt: firebase.firestore.FieldValue.serverTimestamp()})
     .then(() => console.log('Menu synced to Firestore'))
     .catch(e => console.error('Firestore sync error:', e));
+  // Keep version in sync
+  db.collection('config').doc('menuVersion').set({version: MENU_VERSION}).catch(()=>{});
 }
 
 let currentEditorCat = 'pizza';
 let editingIndex = -1;
 
 // Load menu from Firestore on admin startup
+// Si la version du defaultMenu est plus recente, on force la mise a jour
 async function loadMenuFromFirestore(){
   try {
-    const doc = await db.collection('config').doc('menu').get();
-    if(doc.exists && doc.data().data){
-      localStorage.setItem('npr_menu', doc.data().data);
-      console.log('Menu loaded from Firestore');
-    }
-    const catDoc = await db.collection('config').doc('catLabels').get();
-    if(catDoc.exists && catDoc.data().data){
-      localStorage.setItem('npr_catLabels', catDoc.data().data);
+    const versionDoc = await db.collection('config').doc('menuVersion').get();
+    const firestoreVersion = (versionDoc.exists && versionDoc.data().version) ? versionDoc.data().version : 0;
+
+    if(MENU_VERSION > firestoreVersion){
+      // Le code a ete mis a jour — on pousse le defaultMenu dans Firestore
+      console.log('Menu update detected (v' + firestoreVersion + ' -> v' + MENU_VERSION + '). Syncing...');
+      const freshMenu = JSON.parse(JSON.stringify(defaultMenu));
+
+      // Recuperer les images existantes de Firestore pour ne pas les perdre
+      const oldDoc = await db.collection('config').doc('menu').get();
+      if(oldDoc.exists && oldDoc.data().data){
+        const oldMenu = JSON.parse(oldDoc.data().data);
+        Object.keys(freshMenu).forEach(cat => {
+          const oldItems = Array.isArray(oldMenu[cat]) ? oldMenu[cat] : [];
+          const newItems = freshMenu[cat];
+          if(!Array.isArray(newItems)) return;
+          newItems.forEach(item => {
+            const oldItem = oldItems.find(o => o.name === item.name);
+            if(oldItem && oldItem.image) item.image = oldItem.image;
+          });
+        });
+      }
+
+      localStorage.setItem('npr_menu', JSON.stringify(freshMenu));
+      await db.collection('config').doc('menu').set({data: JSON.stringify(freshMenu), updatedAt: firebase.firestore.FieldValue.serverTimestamp()});
+      await db.collection('config').doc('menuVersion').set({version: MENU_VERSION});
+
+      // Aussi mettre a jour les catLabels
+      localStorage.setItem('npr_catLabels', JSON.stringify(defaultCatLabels));
+      await db.collection('config').doc('catLabels').set({data: JSON.stringify(defaultCatLabels), updatedAt: firebase.firestore.FieldValue.serverTimestamp()});
+
+      console.log('Menu synced to Firestore (v' + MENU_VERSION + ')');
+    } else {
+      // Meme version — charger depuis Firestore normalement
+      const doc = await db.collection('config').doc('menu').get();
+      if(doc.exists && doc.data().data){
+        localStorage.setItem('npr_menu', doc.data().data);
+        console.log('Menu loaded from Firestore (v' + firestoreVersion + ')');
+      }
+      const catDoc = await db.collection('config').doc('catLabels').get();
+      if(catDoc.exists && catDoc.data().data){
+        localStorage.setItem('npr_catLabels', catDoc.data().data);
+      }
     }
   } catch(e){ console.error('Firestore load error:', e); }
 }
