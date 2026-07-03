@@ -911,7 +911,7 @@ padding:8px 20px;border-radius:10px;margin-bottom:24px;
 <h2 style="font-family:var(--font-display);font-size:1.8rem;margin-bottom:8px">Bienvenue !</h2>
 <p style="color:var(--white-dim);font-size:.9rem;margin-bottom:12px">Comment souhaitez-vous commander ?</p>
 <div id="horairesNotice" style="background:rgba(212,168,85,.12);border:1px solid var(--gold);border-radius:10px;padding:10px 14px;margin-bottom:20px;font-size:.78rem;color:var(--gold);text-align:center;line-height:1.5">
-<span style="font-weight:700">⏰ Horaires :</span> 12h05 – 13h45 &amp; 18h05 – 22h45
+<span style="font-weight:700">⏰ Horaires :</span> 11h30 – 13h45 &amp; 17h45 – 22h30
 </div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
 <div onclick="window.orderMode='livraison';var o=document.getElementById('welcomeOverlay');if(o){o.style.opacity='0';o.style.pointerEvents='none';setTimeout(function(){o.style.display='none'},500)};if(typeof chooseOrderMode==='function')chooseOrderMode('livraison')" style="background:var(--dark);border:2px solid var(--red);border-radius:16px;padding:24px 16px;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none">
@@ -1805,7 +1805,6 @@ const categoryImages = {
           if(match){
             if(fbItem.image) match.image = fbItem.image;
             if(fbItem.price) match.price = fbItem.price;
-            if(fbItem.desc) match.desc = fbItem.desc;
           }
         });
       });
