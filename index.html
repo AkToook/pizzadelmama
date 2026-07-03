@@ -1747,7 +1747,7 @@ const menuData = {
 },
 "salade": {
   items: [
-    {name:"Salade César",desc:"Salade fraîche, tomate, olive, omelette, viande au choix — le classique revisité",price:"9.00"},
+    {name:"Salade César",desc:"Salade fraîche, tomate, olive, omelette, viande au choix (thon, saumon, nuggets ou poulet)",price:"9.00"},
   ]
 },
 "dessert": {
@@ -2320,6 +2320,28 @@ function openCustom(item, cat) {
     html += `
     <div class="custom-section">
       <div class="custom-section-title">📝 Demande spéciale</div>
+      <textarea class="custom-textarea" placeholder="Précisions, allergies..." id="customNotes"></textarea>
+    </div>`;
+  }
+
+  // ---- SALADE ----
+  else if (cat === 'salade') {
+    const viandes = ['Thon','Saumon','Nuggets','Poulet'];
+    html += `
+    <div class="custom-section">
+      <div class="custom-section-title">🥩 Choix de la viande</div>
+      <div class="custom-options">
+        ${viandes.map(v => `<div class="custom-opt" data-group="viande" data-val="${v}" onclick="selectOpt(this)">${v}</div>`).join('')}
+      </div>
+    </div>
+    <div class="custom-section">
+      <div class="custom-section-title">🥫 Sauce au choix</div>
+      <div class="custom-options sauce-grid">
+        ${allSauces.map(s => `<div class="custom-opt" data-group="sauce" data-val="${s}" data-max="1" onclick="toggleMulti(this,1)">${s}</div>`).join('')}
+      </div>
+    </div>
+    <div class="custom-section">
+      <div class="custom-section-title">📝 Demandes spéciales</div>
       <textarea class="custom-textarea" placeholder="Précisions, allergies..." id="customNotes"></textarea>
     </div>`;
   }
