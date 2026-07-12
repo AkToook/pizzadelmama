@@ -1698,12 +1698,12 @@ const menuData = {
 "sandwich": {
   note: "Servis avec pain maison · Frites +1€ · Boisson +1€",
   items: [
-    {name:"Sandwich Tandoori",desc:"Poulet tandoori, cheddar, salade, tomate, oignon",price:"8.00"},
-    {name:"Américain",desc:"Steak hachée (90 g), cheddar, salade, tomate, oignon",price:"7.00"},
-    {name:"Big Américain",desc:"2 steaks hachées (90 g), 2 cheddars, œuf, salade, tomate, oignon",price:"9.00"},
-    {name:"Chicken Cheese Curry",desc:"Poulet curry, cheddar, salade, tomate, oignon",price:"8.00"},
-    {name:"Wrap Menu",desc:"2 tenders, cheddar, crudités, sauce blanche",price:"9.00"},
-    {name:"Defsoce",desc:"Viande hachée ou poulet ou kebab ou merguez + boisson (supplément viande +2€)",price:"12.00"},
+    {name:"Sandwich Tandoori",desc:"Poulet tandoori, cheddar, salade, tomate, oignon",price:"8.00",image:"https://e7.pngegg.com/pngimages/147/282/png-clipart-tandoori-chicken-wrap-fast-food-breakfast-sandwich-kati-roll-wrap-food-breakfast.png"},
+    {name:"Américain",desc:"Steak hachée (90 g), cheddar, salade, tomate, oignon",price:"7.00",image:"https://e7.pngegg.com/pngimages/889/58/png-clipart-baguette-banh-mi-ham-submarine-sandwich-ham-food-cheese.png"},
+    {name:"Big Américain",desc:"2 steaks hachées (90 g), 2 cheddars, œuf, salade, tomate, oignon",price:"9.00",image:"https://e7.pngegg.com/pngimages/654/904/png-clipart-chicken-sandwich-submarine-sandwich-baguette-wrap-spiedie-kebab-food-animals.png"},
+    {name:"Chicken Cheese Curry",desc:"Poulet curry, cheddar, salade, tomate, oignon",price:"8.00",image:"https://e7.pngegg.com/pngimages/986/22/png-clipart-chicken-sandwich-fried-chicken-chicken-fingers-hamburger-chicken-burger-food-recipe.png"},
+    {name:"Wrap Menu",desc:"2 tenders, cheddar, crudités, sauce blanche",price:"9.00",image:"https://e7.pngegg.com/pngimages/56/135/png-clipart-wrap-burrito-shawarma-vegetarian-cuisine-lavash-sandwich-wrap-burrito-shawarma.png"},
+    {name:"Defsoce",desc:"Viande hachée ou poulet ou kebab ou merguez + boisson (supplément viande +2€)",price:"12.00",image:"https://e7.pngegg.com/pngimages/34/665/png-clipart-sliced-fried-taco-shawarma-kebab-pita-wrap-gyro-shawarma-sandwich-food-recipe.png"},
   ]
 },
 "durum": {
@@ -1716,12 +1716,12 @@ const menuData = {
 "burger": {
   note: "Frites +1€ · Boisson +1€",
   items: [
-    {name:"Hamburger",desc:"Steak 90g, cheddar, crudités",price:"7.00"},
-    {name:"Big Burger",desc:"2 steaks 90g, 1 œuf, 2 cheddar, crudités",price:"10.00"},
-    {name:"Chicken Crispy",desc:"Crispy, cheddar, chèvre, miel, crudités",price:"10.00"},
-    {name:"B&C",desc:"1 steak 90g, crispy, 2 cheddar, œuf, crudités",price:"10.00"},
-    {name:"Beef Chef",desc:"3 steaks, œuf, 3 cheddars, raclette",price:"13.00"},
-    {name:"Big Chicken",desc:"2 crispy, cheddar, œuf, crudités",price:"9.00"},
+    {name:"Hamburger",desc:"Steak 90g, cheddar, crudités",price:"7.00",image:"https://e7.pngegg.com/pngimages/1018/590/png-clipart-hamburger-cheeseburger-hamburger-cheeseburger-food-breakfast.png"},
+    {name:"Big Burger",desc:"2 steaks 90g, 1 œuf, 2 cheddar, crudités",price:"10.00",image:"https://e7.pngegg.com/pngimages/173/823/png-clipart-double-patty-hamburger-hamburger-fast-food-veggie-burger-cheeseburger-breakfast-sandwich-burger-food-cheeseburger.png"},
+    {name:"Chicken Crispy",desc:"Crispy, cheddar, chèvre, miel, crudités",price:"10.00",image:"https://e7.pngegg.com/pngimages/454/434/png-clipart-crispy-chicken-burger-diet-ingredients.png"},
+    {name:"B&C",desc:"1 steak 90g, crispy, 2 cheddar, œuf, crudités",price:"10.00",image:"https://e7.pngegg.com/pngimages/342/529/png-clipart-bacon-cheeseburger-cheeseburger-bacon-hamburger-wrap-hot-dog-bacon-food-cheese.png"},
+    {name:"Beef Chef",desc:"3 steaks, œuf, 3 cheddars, raclette",price:"13.00",image:"https://e7.pngegg.com/pngimages/474/88/png-clipart-cheeseburger-hamburger-whopper-french-fries-burger-king-burger-king-food-king.png"},
+    {name:"Big Chicken",desc:"2 crispy, cheddar, œuf, crudités",price:"9.00",image:"https://e7.pngegg.com/pngimages/341/398/png-clipart-crispy-chicken-burger-crispy-chicken-burger-hamburger.png"},
   ]
 },
 "tacos": {
@@ -1747,7 +1747,7 @@ const menuData = {
 },
 "salade": {
   items: [
-    {name:"Salade César",desc:"Salade fraîche, tomate, olive, omelette, viande au choix (thon, saumon, nuggets ou poulet)",price:"9.00"},
+    {name:"Salade César",desc:"Salade fraîche, tomate, olive, omelette, viande au choix (thon, saumon, nuggets ou poulet)",price:"9.00",image:"https://e7.pngegg.com/pngimages/694/828/png-clipart-bowl-of-vegetable-salad-greek-salad-vinaigrette-caesar-salad-fruit-salad-salad-leaf-vegetable-food.png"},
   ]
 },
 "dessert": {
@@ -1801,7 +1801,12 @@ const categoryImages = {
         const fbItems = Array.isArray(fbMenu[cat]) ? fbMenu[cat] : (fbMenu[cat].items || []);
         const localItems = menuData[cat].items || (menuData[cat].subcategories ? menuData[cat].subcategories.flatMap(s=>s.items) : []);
         fbItems.forEach(fbItem => {
-          const match = localItems.find(l => l.name === fbItem.name);
+          const normalize = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+                const fbNorm = normalize(fbItem.name);
+                const match = localItems.find(l => {
+                  const lNorm = normalize(l.name);
+                  return lNorm === fbNorm || lNorm.endsWith(' ' + fbNorm) || fbNorm.endsWith(' ' + lNorm);
+                });
           if(match){
             if(fbItem.image) match.image = fbItem.image;
             if(fbItem.price) match.price = fbItem.price;
