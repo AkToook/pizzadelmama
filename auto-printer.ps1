@@ -4,7 +4,7 @@
 
 $PROJECT_ID = 'pizza-reims'
 $API_KEY = 'AIzaSyBc4KLK4E6p5rEmQBcdghX2YesveHyT2NU'
-$POLL_INTERVAL = 5
+$POLL_INTERVAL = 30
 $PRINTED_FILE = Join-Path $PSScriptRoot '.printed-orders.json'
 
 # Charger commandes deja imprimees
