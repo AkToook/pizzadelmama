@@ -1735,7 +1735,7 @@ const menuData = {
 },
 "menu-enfant": {
   items: [
-    {name:"Menu Kids",desc:"5 pièces au choix (nuggets/tenders) + frites + capri-sun",price:"6.00"},
+    {name:"Menu Kids",desc:"5 nuggets + frites + capri-sun",price:"6.00"},
   ]
 },
 "riz": {
@@ -2406,10 +2406,9 @@ function openCustom(item, cat) {
   else if (cat === 'menu-enfant') {
     html += `
     <div class="custom-section">
-      <div class="custom-section-title">🍗 Choix des pièces</div>
+      <div class="custom-section-title">🍗 Inclus</div>
       <div class="custom-options">
-        <div class="custom-opt" data-group="pieces" data-val="Nuggets" onclick="selectOpt(this)">Nuggets</div>
-        <div class="custom-opt" data-group="pieces" data-val="Tenders" onclick="selectOpt(this)">Tenders</div>
+        <div class="custom-opt selected" data-group="pieces" data-val="Nuggets">5 Nuggets</div>
       </div>
     </div>
     <div class="custom-section">

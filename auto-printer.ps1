@@ -4,7 +4,8 @@
 
 $PROJECT_ID = 'pizza-reims'
 $API_KEY = 'AIzaSyBc4KLK4E6p5rEmQBcdghX2YesveHyT2NU'
-$POLL_INTERVAL = 30
+$POLL_INTERVAL = 15
+$cursor = [DateTime]::UtcNow.AddHours(-12)
 $PRINTED_FILE = Join-Path $PSScriptRoot '.printed-orders.json'
 
 # Charger commandes deja imprimees
@@ -148,10 +149,15 @@ function Print-Ticket($order, $docId) {
 
 function Check-Orders {
     try {
-        $url = "https://firestore.googleapis.com/v1/projects/$PROJECT_ID/databases/(default)/documents/orders?key=$API_KEY"
-        $resp = Invoke-RestMethod -Uri $url -TimeoutSec 10
-        
-        foreach ($doc in $resp.documents) {
+        # Ne lire que les commandes recentes (evite de depasser le quota Firebase)
+        $since = $script:cursor.AddMinutes(-2).ToString('yyyy-MM-ddTHH:mm:ssZ', [Globalization.CultureInfo]::InvariantCulture)
+        $url = "https://firestore.googleapis.com/v1/projects/$PROJECT_ID/databases/(default)/documents:runQuery?key=$API_KEY"
+        $query = '{"structuredQuery":{"from":[{"collectionId":"orders"}],"where":{"fieldFilter":{"field":{"fieldPath":"createdAt"},"op":"GREATER_THAN","value":{"timestampValue":"' + $since + '"}}},"orderBy":[{"field":{"fieldPath":"createdAt"},"direction":"ASCENDING"}]}}'
+        $resp = Invoke-RestMethod -Uri $url -Method Post -Body $query -ContentType 'application/json' -TimeoutSec 10
+        $blocked = $false
+        foreach ($row in $resp) {
+            $doc = $row.document
+            if (-not $doc) { continue }
             $docId = $doc.name.Split('/')[-1]
             $fields = $doc.fields
             
@@ -187,6 +193,12 @@ function Check-Orders {
                 Write-Host "`n--- NOUVELLE COMMANDE ---" -ForegroundColor Yellow
                 Write-Host "  $($order.orderNum) - $($order.customerName) - $($order.total)EUR" -ForegroundColor Cyan
                 Print-Ticket $order $docId
+            }
+            # Avancer le repere, sauf si un ticket n'a pas pu sortir (il sera retente)
+            if (-not $isPrinted -and -not $printedOrders.ContainsKey($docId) -and ($status -eq 'PAYED_CASH' -or $status -eq 'PAYED_CARD')) { $blocked = $true }
+            if (-not $blocked) {
+                $created = ([DateTime]$fields.createdAt.timestampValue).ToUniversalTime()
+                if ($created -gt $script:cursor) { $script:cursor = $created }
             }
         }
     } catch {
