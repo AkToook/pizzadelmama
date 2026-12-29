@@ -1791,28 +1791,54 @@ const categoryImages = {
 
 
 // Load menu from Firestore (admin changes sync here)
+const TIER_PRICES = {
+  classique: {Junior:9, Senior:11, 'Méga':18},
+  favoris:   {Junior:10, Senior:12, 'Méga':19},
+  chef:      {Junior:11, Senior:13, 'Méga':20}
+};
+// Nom simplifié pour relier un produit admin à un produit du site (correspondance exacte)
+function menuKey(name){
+  return String(name || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+    .replace(/\bpers(onnes?)?\b/g,'pers').replace(/^sandwich\s+/,'').replace(/[^a-z0-9]+/g,'');
+}
+function toPrice(v){
+  const n = parseFloat(String(v == null ? '' : v).replace(',','.'));
+  return n > 0 ? n : null;
+}
+function applyAdminMenu(fbMenu){
+  const catMap = {kids:'menu-enfant'};
+  Object.keys(fbMenu).forEach(fbCat => {
+    const local = menuData[catMap[fbCat] || fbCat];
+    if(!local) return;
+    const fbItems = Array.isArray(fbMenu[fbCat]) ? fbMenu[fbCat] : (fbMenu[fbCat].items || []);
+    const localItems = local.items || (local.subcategories || []).flatMap(s => s.items);
+    fbItems.forEach(fbItem => {
+      const match = localItems.find(l => menuKey(l.name) === menuKey(fbItem.name));
+      if(!match) return;
+      if(fbItem.image) match.image = fbItem.image;
+      if(fbCat === 'pizza'){
+        // Pizzas : prix par taille
+        if(TIER_PRICES[fbItem.tier]) match.tier = fbItem.tier;
+        const def = TIER_PRICES[match.tier] || TIER_PRICES.classique;
+        const cp = fbItem.customPrices || {};
+        match.customPrices = {
+          Junior: toPrice(cp.junior) || toPrice(fbItem.price) || def.Junior,
+          Senior: toPrice(cp.senior) || def.Senior,
+          'Méga': toPrice(cp.mega) || def['Méga']
+        };
+        match.price = match.customPrices.Junior.toFixed(2);
+      } else {
+        const p = toPrice(fbItem.price);
+        if(p) match.price = p.toFixed(2);
+      }
+    });
+  });
+}
 (async function loadMenuFromFirestore(){
   try {
     const doc = await db.collection('config').doc('menu').get();
     if(doc.exists && doc.data().data){
-      const fbMenu = JSON.parse(doc.data().data);
-      Object.keys(fbMenu).forEach(cat => {
-        if(!menuData[cat]) return;
-        const fbItems = Array.isArray(fbMenu[cat]) ? fbMenu[cat] : (fbMenu[cat].items || []);
-        const localItems = menuData[cat].items || (menuData[cat].subcategories ? menuData[cat].subcategories.flatMap(s=>s.items) : []);
-        fbItems.forEach(fbItem => {
-          const normalize = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
-                const fbNorm = normalize(fbItem.name);
-                const match = localItems.find(l => {
-                  const lNorm = normalize(l.name);
-                  return lNorm === fbNorm || lNorm.endsWith(' ' + fbNorm) || fbNorm.endsWith(' ' + lNorm);
-                });
-          if(match){
-            if(fbItem.image) match.image = fbItem.image;
-            if(fbItem.price) match.price = fbItem.price;
-          }
-        });
-      });
+      applyAdminMenu(JSON.parse(doc.data().data));
       console.log('Menu synced from Firestore');
       renderMenu(currentCat || 'pizza');
     }
@@ -2204,12 +2230,7 @@ function openCustom(item, cat) {
   // ---- PIZZA ----
   if (cat === 'pizza') {
     const tier = item.tier || 'classique';
-    const pizzaPrices = {
-      classique: {Junior:9, Senior:11, 'Méga':18},
-      favoris:   {Junior:10, Senior:12, 'Méga':19},
-      chef:      {Junior:11, Senior:13, 'Méga':20}
-    };
-    const tp = item.customPrices || pizzaPrices[tier];
+    const tp = item.customPrices || TIER_PRICES[tier];
     html += `
     <div class="custom-section">
       <div class="custom-section-title">🍅 Base</div>

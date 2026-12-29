@@ -1726,6 +1726,8 @@ const defaultMenu = {
 {name:"Menu 1 Pers. Tenders x5",desc:"5 tenders + frites + boisson 33cl",price:"9.90",image:""},
 {name:"Menu 1 Pers. Wings x8",desc:"8 wings + frites + boisson 33cl",price:"9.90",image:""},
 {name:"Menu 2 Pers. Tenders x10",desc:"10 tenders + 2 frites + 2 boissons",price:"19.00",image:""},
+{name:"Menu 2 Pers. Wings x15",desc:"15 wings + 2 frites + 2 boissons",price:"19.00",image:""},
+{name:"Menu 2 Pers. Tenders x7 + Wings x7",desc:"7 tenders + 7 wings + 2 frites + 2 boissons",price:"19.00",image:""},
 ],
 "sandwich":[
 {name:"Tandoori",desc:"Poulet tandoori, cheddar, salade, tomate, oignon",price:"8.00",image:"https://e7.pngegg.com/pngimages/147/282/png-clipart-tandoori-chicken-wrap-fast-food-breakfast-sandwich-kati-roll-wrap-food-breakfast.png"},
@@ -1797,7 +1799,7 @@ const defaultCatLabels = {
 };
 
 // Version du menu — incrementer a chaque mise a jour du defaultMenu
-const MENU_VERSION = 6;
+const MENU_VERSION = 7;
 
 function getCatLabels(){
   const stored = localStorage.getItem('npr_catLabels');
@@ -1814,14 +1816,49 @@ function getMenu(){
   const stored = localStorage.getItem('npr_menu');
   return stored ? JSON.parse(stored) : JSON.parse(JSON.stringify(defaultMenu));
 }
-function saveMenu(menu){
-  localStorage.setItem('npr_menu', JSON.stringify(menu));
-  // Sync to Firestore so the public site sees changes
-  db.collection('config').doc('menu').set({data: JSON.stringify(menu), updatedAt: firebase.firestore.FieldValue.serverTimestamp()})
-    .then(() => console.log('Menu synced to Firestore'))
-    .catch(e => console.error('Firestore sync error:', e));
-  // Keep version in sync
-  db.collection('config').doc('menuVersion').set({version: MENU_VERSION}).catch(()=>{});
+// Reduit une photo importee (Firestore refuse un menu de plus de 1 Mo)
+function shrinkImage(src){
+  return new Promise(resolve => {
+    const im = new Image();
+    im.onload = function(){
+      const k = Math.min(1, 480 / Math.max(im.width, im.height));
+      const c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(im.width * k));
+      c.height = Math.max(1, Math.round(im.height * k));
+      const x = c.getContext('2d');
+      x.drawImage(im, 0, 0, c.width, c.height);
+      let out = c.toDataURL('image/webp', 0.8);
+      if(out.indexOf('data:image/webp') !== 0){
+        x.globalCompositeOperation = 'destination-over';
+        x.fillStyle = '#fff';
+        x.fillRect(0, 0, c.width, c.height);
+        out = c.toDataURL('image/jpeg', 0.8);
+      }
+      resolve(out.length < src.length ? out : src);
+    };
+    im.onerror = function(){ resolve(src); };
+    im.src = src;
+  });
+}
+async function saveMenu(menu){
+  try {
+    for(const cat of Object.keys(menu)){
+      for(const item of (Array.isArray(menu[cat]) ? menu[cat] : [])){
+        if(item.image && item.image.indexOf('data:') === 0 && item.image.length > 70000) item.image = await shrinkImage(item.image);
+      }
+    }
+    const data = JSON.stringify(menu);
+    // Sync to Firestore so the public site sees changes
+    await db.collection('config').doc('menu').set({data: data, updatedAt: firebase.firestore.FieldValue.serverTimestamp()});
+    localStorage.setItem('npr_menu', data);
+    db.collection('config').doc('menuVersion').set({version: MENU_VERSION}).catch(()=>{});
+    showToast('Enregistré — visible sur le site', 'success');
+    return true;
+  } catch(e){
+    console.error('Firestore sync error:', e);
+    showToast('NON enregistré sur le site — réessayez', 'error');
+    return false;
+  }
 }
 
 let currentEditorCat = 'pizza';
@@ -1837,30 +1874,25 @@ async function loadMenuFromFirestore(){
     if(MENU_VERSION > firestoreVersion){
       // Le code a ete mis a jour — on pousse le defaultMenu dans Firestore
       console.log('Menu update detected (v' + firestoreVersion + ' -> v' + MENU_VERSION + '). Syncing...');
-      const freshMenu = JSON.parse(JSON.stringify(defaultMenu));
-
-      // Recuperer les images existantes de Firestore pour ne pas les perdre
+      // Le menu enregistre par le restaurant reste la reference : on ne remplace ni prix, ni noms, ni photos
       const oldDoc = await db.collection('config').doc('menu').get();
-      if(oldDoc.exists && oldDoc.data().data){
-        const oldMenu = JSON.parse(oldDoc.data().data);
-        Object.keys(freshMenu).forEach(cat => {
-          const oldItems = Array.isArray(oldMenu[cat]) ? oldMenu[cat] : [];
-          const newItems = freshMenu[cat];
-          if(!Array.isArray(newItems)) return;
-          newItems.forEach(item => {
-            const oldItem = oldItems.find(o => o.name === item.name);
-            if(oldItem && oldItem.image) item.image = oldItem.image;
-          });
+      const hasOld = oldDoc.exists && oldDoc.data().data;
+      const freshMenu = hasOld ? JSON.parse(oldDoc.data().data) : JSON.parse(JSON.stringify(defaultMenu));
+      Object.keys(defaultMenu).forEach(cat => { if(!freshMenu[cat]) freshMenu[cat] = JSON.parse(JSON.stringify(defaultMenu[cat])); });
+      // v7 : menus presents sur le site mais absents de l'admin
+      if(firestoreVersion < 7){
+        defaultMenu['fried-chicken'].filter(i => i.name === 'Menu 2 Pers. Wings x15' || i.name === 'Menu 2 Pers. Tenders x7 + Wings x7').forEach(i => {
+          if(!freshMenu['fried-chicken'].some(o => o.name === i.name)) freshMenu['fried-chicken'].push({...i});
         });
       }
-
-      localStorage.setItem('npr_menu', JSON.stringify(freshMenu));
       await db.collection('config').doc('menu').set({data: JSON.stringify(freshMenu), updatedAt: firebase.firestore.FieldValue.serverTimestamp()});
+      localStorage.setItem('npr_menu', JSON.stringify(freshMenu));
       await db.collection('config').doc('menuVersion').set({version: MENU_VERSION});
 
-      // Aussi mettre a jour les catLabels
-      localStorage.setItem('npr_catLabels', JSON.stringify(defaultCatLabels));
-      await db.collection('config').doc('catLabels').set({data: JSON.stringify(defaultCatLabels), updatedAt: firebase.firestore.FieldValue.serverTimestamp()});
+      const labelsDoc = await db.collection('config').doc('catLabels').get();
+      const labels = (labelsDoc.exists && labelsDoc.data().data) ? labelsDoc.data().data : JSON.stringify(defaultCatLabels);
+      localStorage.setItem('npr_catLabels', labels);
+      if(!labelsDoc.exists) await db.collection('config').doc('catLabels').set({data: labels, updatedAt: firebase.firestore.FieldValue.serverTimestamp()});
 
       console.log('Menu synced to Firestore (v' + MENU_VERSION + ')');
     } else {
@@ -1986,26 +2018,31 @@ function closeModal(){
   document.getElementById('editModal').classList.remove('open');
 }
 
-function saveItem(){
+function cleanPrice(v){
+  const n = parseFloat(String(v || '').replace(',', '.').replace('€', '').trim());
+  return n > 0 ? n.toFixed(2) : null;
+}
+async function saveItem(){
   const menu = getMenu();
+  const old = editingIndex >= 0 ? menu[currentEditorCat][editingIndex] : {};
   const item = {
-    name: document.getElementById('editName').value,
+    ...old,
+    name: document.getElementById('editName').value.trim(),
     desc: document.getElementById('editDesc').value,
-    price: document.getElementById('editPrice').value,
     image: document.getElementById('editImage').value,
   };
-  // Pizza: save tier + custom prices
-  if(currentEditorCat==='pizza'){
+  const isPizza = document.getElementById('pricePizza').style.display !== 'none';
+  if(isPizza){
     item.tier = document.getElementById('editTier').value;
-    const d = TIER_DEFAULTS[item.tier];
-    const pj = document.getElementById('editPriceJunior').value;
-    const ps = document.getElementById('editPriceSenior').value;
-    const pm = document.getElementById('editPriceMega').value;
-    item.price = pj || d.junior; // base price = junior
-    // Only store customPrices if different from tier defaults
-    if(pj !== d.junior || ps !== d.senior || pm !== d.mega){
-      item.customPrices = {junior: pj, senior: ps, mega: pm};
-    }
+    const pj = cleanPrice(document.getElementById('editPriceJunior').value);
+    const ps = cleanPrice(document.getElementById('editPriceSenior').value);
+    const pm = cleanPrice(document.getElementById('editPriceMega').value);
+    if(!pj || !ps || !pm){ showToast('Prix invalide', 'error'); return; }
+    item.price = pj; // base price = junior
+    item.customPrices = {junior: pj, senior: ps, mega: pm};
+  } else {
+    item.price = cleanPrice(document.getElementById('editPrice').value);
+    if(!item.price){ showToast('Prix invalide', 'error'); return; }
   }
   if(!menu[currentEditorCat]) menu[currentEditorCat] = [];
   if(editingIndex >= 0){
@@ -2013,16 +2050,16 @@ function saveItem(){
   } else {
     menu[currentEditorCat].push(item);
   }
-  saveMenu(menu);
+  if(!(await saveMenu(menu))) return;
   closeModal();
   renderEditorItems();
 }
 
-function deleteItem(index){
+async function deleteItem(index){
   if(!confirm('Supprimer cet article ?')) return;
   const menu = getMenu();
   menu[currentEditorCat].splice(index, 1);
-  saveMenu(menu);
+  await saveMenu(menu);
   renderEditorItems();
 }
 
@@ -2044,7 +2081,7 @@ function openAddCatModal(){
 function closeCatModal(){
   document.getElementById('catModal').classList.remove('open');
 }
-function saveCategory(){
+async function saveCategory(){
   const name = document.getElementById('catName').value.trim();
   const emoji = document.getElementById('catEmoji').value.trim();
   if(!name){ alert('Nom requis'); return; }
@@ -2054,7 +2091,7 @@ function saveCategory(){
   saveCatLabels(catLabels);
   const menu = getMenu();
   menu[slug] = [];
-  saveMenu(menu);
+  await saveMenu(menu);
   currentEditorCat = slug;
   closeCatModal();
   initEditor();
