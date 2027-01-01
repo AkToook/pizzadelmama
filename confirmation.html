@@ -52,6 +52,31 @@ firebase.initializeApp({
 });
 var db = firebase.firestore();
 
+// Un paiement = une seule commande, meme si le client recharge ou rouvre cette page
+async function saveOrderOnce(sessionId, orderData){
+  var flag = 'cmd_' + sessionId;
+  try { if(localStorage.getItem(flag)) return false; } catch(e){}
+  var orders = db.collection('orders');
+  var ref = orders.doc(sessionId);
+  var created;
+  try {
+    var old = await orders.where('stripeSessionId', '==', sessionId).limit(1).get({source: 'server'});
+    created = old.empty && await db.runTransaction(async function(t){
+      var doc = await t.get(ref);
+      if(doc.exists) return false;
+      t.set(ref, orderData);
+      return true;
+    });
+  } catch(e){
+    // Lecture impossible (quota...) : ne jamais perdre une commande payee
+    console.error(e);
+    await ref.set(orderData);
+    created = true;
+  }
+  try { localStorage.setItem(flag, '1'); } catch(e){}
+  return created;
+}
+
 (async function(){
   var params = new URLSearchParams(window.location.search);
   var sessionId = params.get('session_id');
@@ -97,7 +122,7 @@ var db = firebase.firestore();
       printed: false
     };
 
-    await db.collection('orders').add(orderData);
+    var isNew = await saveOrderOnce(sessionId, orderData);
 
     // Succès
     document.getElementById('statusIcon').textContent = '✓';
@@ -116,7 +141,7 @@ var db = firebase.firestore();
       (orderData.address ? 'Adresse: ' + orderData.address + '\n' : '') +
       'Total: ' + orderData.total.toFixed(2) + ' EUR\n' +
       'Paiement: CARTE ✅';
-    fetch('https://api.whatsapp.com/send?phone=33668562273&text=' + encodeURIComponent(whatsappMsg));
+    if(isNew) fetch('https://api.whatsapp.com/send?phone=33668562273&text=' + encodeURIComponent(whatsappMsg));
 
   } catch(err){
     console.error(err);
